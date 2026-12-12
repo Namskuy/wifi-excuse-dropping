@@ -244,3 +244,23 @@ L3 1/5), and the chosen line beats both on the stated dimension
 (consequence + specificity, L3 4/5 vs 2/5 and 1/5). This is a genuine
 improvement, not a weaker resubmit. Force_Last risk: this is the campaign's
 first entry from us, so no existing entry is being replaced.
+
+## Grader-sim verification (run by the Builder, 2026-12-12 ~09:40 WIB)
+
+`~/workspace/make-fun/agent/run-sim.sh <repo> wifi-excuse` — read-only repo
+copy (dirs 0555, files 0444), run as uid 65534 via setpriv, bare env with
+only MAKEFUN_* vars, official Node 22.21.1, fresh output dirs chmod 0777:
+
+- Run 1: exit 0 — `wrote 118 chars (118 bytes) to /tmp/gsim-wifi-excuse/out1/entry.txt`
+- Run 2: exit 0 — `wrote 118 chars (118 bytes) to /tmp/gsim-wifi-excuse/out2/entry.txt`
+- `diff -r out1 out2`: **IDENTICAL** (byte-identical outputs)
+- `entry.txt` verified with Python `len()`: **118 characters, 118 bytes**,
+  no trailing newline, single line, not whitespace only — gate PASS.
+
+One local-harness fix was needed before the sim could run: the first attempt
+failed with `setpriv: failed to execute /tmp/node22/bin/node: Permission
+denied`, because `/home/hatch` was mode 2770 and uid 65534 could not traverse
+it. Fixed with `chmod o+x /home/hatch` (traverse-only, no read/list for
+others); a probe `setpriv … node --version` then printed v22.21.1. This was
+a permissions artifact of the local harness, not a defect in the entry.
+`main.ts` never chmods the output directory itself.

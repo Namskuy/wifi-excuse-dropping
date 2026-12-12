@@ -44,3 +44,9 @@ node main.ts
 
 Requires Node 22.18 or later (TypeScript runs as-is). Writes `entry.txt`
 to `$MAKEFUN_OUTPUT_DIR` (or `/output` when unset).
+
+## Verification
+
+Grader-sim (`run-sim.sh`, read-only copy, uid 65534, Node 22.21.1, bare env):
+run 1 exit 0, run 2 exit 0, outputs byte-identical; `entry.txt` is 118 chars
+(Python `len()`), 118 bytes, no trailing newline. Full record in `FUNNEL.md`.
